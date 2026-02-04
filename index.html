@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực hành Tin học 12 - Mũi Né</title>
+    
+    <style>
+        html { scroll-behavior: smooth; }
+
+        /* ĐỒNG BỘ MÀU SẮC TOÀN TRANG (Tone xanh navy) */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            background-color: #fff0f5; 
+            color: #c2185b; /* Màu chữ chính đồng bộ xanh navy */
+        }
+
+        /* BANNER */
+        .bg-dark {
+            background-color: #c2185b; 
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        h1 { font-size: 32px; text-transform: uppercase; margin: 0; letter-spacing: 2px; }
+        .italic { font-style: italic; color: #bbdefb; }
+
+        /* MENU ĐIỀU HƯỚNG */
+        nav {
+            background-color: #e91e63;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+        }
+        nav a:hover { color: #bbdefb; }
+
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+
+        /* PHẦN GIỚI THIỆU */
+        #important-intro {
+            background-color: #fce4ec; 
+            border-left: 8px solid #0d47a1;
+            padding: 30px;
+            margin: 30px 0;
+            color: #0d47a1;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* KHUNG CARD (4 ĐỊA ĐIỂM - GIỮ NGUYÊN NỘI DUNG) */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .card {
+            border: 1px solid #bbdefb; 
+            border-radius: 12px; 
+            padding: 20px;
+            display: flex;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(13, 71, 161, 0.1);
+        }
+        .card img {
+            width: 120px; height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+            border: 2px solid #e3f2fd;
+        }
+        .card h3 { margin: 0; font-size: 19px; color: #1565c0; }
+        .card p { margin: 10px 0 0; font-size: 14px; color: #444; text-align: justify; }
+
+        /* BẢNG DỊCH VỤ */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+        }
+        table th { background: #0d47a1; color: white; padding: 15px; text-align: left; }
+        table td { border: 1px solid #bbdefb; padding: 15px; font-size: 14px; color: #333; }
+        table tr:nth-child(even) { background-color: #f1f8ff; }
+
+        /* BIỂU MẪU GÓP Ý (ĐỒNG BỘ MÀU) */
+        .form-section {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            border: 2px solid #0d47a1;
+            margin-bottom: 30px;
+        }
+        .form-row { display: flex; gap: 20px; margin-bottom: 20px; }
+        input, textarea { 
+            width: 100%; padding: 14px; border: 1px solid #90caf9; 
+            border-radius: 6px; box-sizing: border-box; background: #fafafa;
+        }
+        input:focus, textarea:focus { outline: none; border-color: #0d47a1; background: #fff; }
+        button {
+            background: #0d47a1; color: white; border: none; padding: 15px 40px;
+            cursor: pointer; border-radius: 6px; font-weight: bold; width: 100%;
+        }
+
+        /* DANH SÁCH GÓP Ý (KHOANH ĐỎ TRONG ẢNH) */
+        .feedback-list-section {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #0d47a1;
+            margin-bottom: 40px;
+        }
+        .feedback-list-section h3 { margin-top: 0; color: #0d47a1; border-bottom: 2px solid #0d47a1; padding-bottom: 10px; }
+        .empty-text { text-align: center; color: #888; font-style: italic; padding: 20px; }
+        .btn-delete { color: #d32f2f; cursor: pointer; font-size: 12px; text-decoration: underline; }
+
+        /* FOOTER ĐỒNG BỘ MÀU TỐI */
+        footer {
+            background: #0d47a1; 
+            color: white; 
+            text-align: center; 
+            padding: 40px;
+            font-size: 14px;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="bg-dark">
+        <h1>DU LỊCH MŨI NÉ - PHAN THIẾT</h1>
+        <p class="italic">"Khám phá thiên đường của nắng, gió và những triền cát vĩnh cửu"</p>
+    </header>
+
+    <nav>
+        <a href="#intro">GIỚI THIỆU</a>
+        <a href="#locations">ĐỊA ĐIỂM</a>
+        <a href="#services">DỊCH VỤ</a>
+        <a href="#feedback">GÓP Ý</a>
+    </nav>
+
+    <div class="container">
+        
+        <h2 id="intro" style="text-align: center; text-transform: uppercase;">Phần nội dung chính</h2>
+
+        <div id="important-intro">
+            <strong style="font-size: 20px;">Lời chào từ Mũi Né:</strong><br>
+            Chào mừng bạn đến với Mũi Né. Web này sẽ giới thiệu vẻ đẹp thiên nhiên của biển xanh, nắng vàng và những đồi cát đặc trưng của Mũi Né. Bên cạnh các đặc điểm du lịch nổi bật và dịch vụ dành cho du khách, trang web còn mang đến những thông tin thú vị về ẩm thực địa phương với nhiều món ăn đặc sắc, mang đậm hương vị miền biển. 
+        </div>
+
+        <div id="locations" class="card-grid">
+            <div class="card">
+                <img src="https://share.google/images/7JhCyNRfA7DoFrH2t" alt="Đồi cát">
+                <div>
+                    <h3>Đồi Cát Bay - Tuyệt tác từ Gió</h3>
+                    <p>Đồi Cát Bay là một trong những điểm du lịch nổi tiếng của Mũi Né với những triền cát rộng lớn, luôn thay đổi hình dáng theo hướng gió. Màu sắc của cát thay đổi theo thời gian, tạo nên cảnh quan độc đáo và đẹp mắt. Đây là địa điểm lý tưởng để du khách tham quan, chụp ảnh và trải nghiệm các hoạt động vui chơi như đồi cát.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://share.google/images/soipNk1W7PAj665OV
+" alt="Suối Tiên">
+                <div>
+                    <h3>Suối Tiên - Chốn bồng lai tiên cảnh</h3>
+                    <p>Suối Tiên Mũi Né là một điểm đến thiên nhiên độc đáo của Bình Thuận, nổi bật với dòng suối nhỏ hiền hòa uốn lượn giữa những đồi cát đỏ cam và vách đá nhiều hình thù lạ mắt. Nước suối trong, mát, chỉ ngang mắt cá chân nên du khách có thể dễ dàng lội bộ, vừa đi vừa ngắm cảnh. Hai bên bờ là những nhũ cát tự nhiên được gió và nước bào mòn qua thời gian, tạo nên vẻ đẹp vừa hoang sơ vừa huyền ảo, khiến Suối Tiên được ví như “chốn bồng lai” giữa lòng Mũi Né.
+</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://ik.imagekit.io/tvlk/blog/2022/12/hon-rom-mui-ne-1-1024x683.jpg" alt="Hòn Rơm">
+                <div>
+                    <h3>Bãi Hòn Rơm - Biển xanh vẫy gọi</h3>
+                    <p>Hòn Rơm là một điểm du lịch nổi tiếng ở Mũi Né, Bình Thuận, hấp dẫn bởi bãi biển xanh trong, cát trắng mịn và không gian yên bình. Nơi đây còn gây ấn tượng với những đồi cỏ khô vàng óng vào mùa nắng, tạo nên vẻ đẹp mộc mạc, gần gũi với thiên nhiên, rất thích hợp để nghỉ dưỡng và ngắm bình minh.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://bazantravel.com/cdn/medias/uploads/48/48577-lau-tha-mon-ngon-phan-thiet-700x467.jpg" alt="Ẩm thực">
+                <div>
+                    <h3>Tinh túy Ẩm thực Phan Thiết</h3>
+                    <p>Tinh túy ẩm thực Mũi Né nằm ở sự tươi ngon của hải sản và cách chế biến dân dã nhưng đậm đà hương vị biển. Từ các món như gỏi cá mai, bánh căn hải sản, mực một nắng đến nước mắm truyền thống, tất cả đều mang vị mặn mòi của biển cả, thể hiện nét văn hóa ẩm thực mộc mạc, chân chất của người dân miền biển.
+</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 id="services" style="margin-top: 50px; border-bottom: 2px solid #0d47a1; display: inline-block; padding-bottom: 5px;">Thông tin Dịch vụ & Liên kết</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th width="50">STT</th>
+                    <th>Hoạt động tiêu biểu</th>
+                    <th>Mô tả chi tiết trải nghiệm</th>
+                    <th>Liên kết chi tiết</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Tour tham quan bằng xe Jeep</td>
+                    <td>Khám phá Bàu Trắng, Suối Tiên và Làng Chài vào lúc sáng sớm để bắt trọn khoảnh khắc đẹp nhất.</td>
+                    <td><a href="#" style="color:#1565c0; font-weight:bold;">Xem tại đây</a></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Trải nghiệm Thể thao biển</td>
+                    <td>Chèo thuyền Kayak, lướt ván diều và dù lượn dành cho những du khách yêu thích cảm giác mạnh.</td>
+                    <td><a href="#" style="color:#1565c0; font-weight:bold;">Xem tại đây</a></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Đặt phòng Resort & Spa</td>
+                    <td>Hệ thống khu nghỉ dưỡng 4-5 sao dọc bờ biển với chất lượng phục vụ tiêu chuẩn quốc tế.</td>
+                    <td><a href="#" style="color:#1565c0; font-weight:bold;">Xem tại đây</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div id="feedback" class="form-section">
+            <h3 style="margin-top: 0; color: #0d47a1;">Góp ý và Liên hệ</h3>
+            <div class="form-row">
+                <input type="text" id="hoTen" placeholder="Họ và tên của bạn...">
+                <input type="email" id="emailKhach" placeholder="Địa chỉ Email...">
+            </div>
+            <textarea id="noiDung" rows="4" placeholder="Nhập nội dung góp ý tại đây..."></textarea>
+            <button id="btnGui" style="margin-top: 20px;">GỬI GÓP Ý NGAY</button>
+        </div>
+
+        <div class="feedback-list-section">
+            <h3>Danh sách góp ý</h3>
+            <table id="bangGopY">
+                <thead>
+                    <tr>
+                        <th width="50">STT</th>
+                        <th>Họ và tên</th>
+                        <th>Email</th>
+                        <th>Nội dung góp ý</th>
+                        <th width="80">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="bodyGopY">
+                    </tbody>
+            </table>
+            <div id="msgTrong" class="empty-text">⚠ Chưa có góp ý nào được thêm. Hãy gửi góp ý ở trên!</div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p><strong>Về website:</strong> Trang mẫu phục vụ học tập Tin học 12 (Thực hành tổng hợp thiết kế trang web)</p>
+        <p><strong>Liên hệ:</strong> mailto:myuyen123@gmail.com | tel: +84.054768921</p>
+        <p>Thiết kế bởi: Cao Thị Mỹ Uyên, Lê Phạm Thanh Ngà 12c2 - Trường THPT Bùi Thị Xuân</p>
+        <p>© 2026 Tin học website. Bảo lưu mọi quyền.</p>
+    </footer>
+
+    <script>
+        var stt = 0;
+        document.getElementById('btnGui').onclick = function() {
+            var ten = document.getElementById('hoTen').value;
+            var mail = document.getElementById('emailKhach').value;
+            var nd = document.getElementById('noiDung').value;
+
+            if(ten.trim() === "" || nd.trim() === "") {
+                alert("Vui lòng điền đủ Họ tên và Nội dung!");
+                return;
+            }
+
+            // Ẩn dòng thông báo trống
+            document.getElementById('msgTrong').style.display = 'none';
+
+            // Tạo hàng mới
+            stt++;
+            var tableBody = document.getElementById('bodyGopY');
+            var row = tableBody.insertRow();
+            
+            row.innerHTML = `
+                <td>${stt}</td>
+                <td style="font-weight:bold">${ten}</td>
+                <td>${mail}</td>
+                <td>${nd}</td>
+                <td><span class="btn-delete" onclick="this.parentElement.parentElement.remove()">Xóa</span></td>
+            `;
+
+            alert("Gửi góp ý thành công!");
+            
+            // Reset ô nhập
+            document.getElementById('hoTen').value = "";
+            document.getElementById('emailKhach').value = "";
+            document.getElementById('noiDung').value = "";
+        };
+    </script>
+
+</body>
+</html>
